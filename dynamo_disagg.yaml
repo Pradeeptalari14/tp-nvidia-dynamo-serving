@@ -1,0 +1,22 @@
+apiVersion: dynamo.nvidia.com/v1alpha1
+kind: DisaggregatedInferenceGraph
+metadata:
+  name: llama3-70b-disagg-prod
+  namespace: ai-serving
+spec:
+  router:
+    kvCacheAware: true
+    radixPrefixTree: true
+    ttftSlaMs: 120
+    itlSlaMs: 25
+  nixlTransport:
+    backend: ucx-rdma
+    zeroCopyNvlink: true
+  prefillPool:
+    replicas: 4
+    gpuType: H100-SXM5-80GB
+    tensorParallelSize: 4
+  decodePool:
+    replicas: 8
+    gpuType: H100-SXM5-80GB
+    tensorParallelSize: 2
